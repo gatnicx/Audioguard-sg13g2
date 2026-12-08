@@ -1,0 +1,27 @@
+# Generated simulator and physical design outputs
+/build/
+*.vcd
+*.vvp
+*.odb
+*.def
+*.gds
+*.gds.gz
+*.spef
+*.spef.gz
+*.lvsdb
+*.lyrdb
+*.log
+*.raw
+*.cir
+*.cdl
+# Tool caches and machine-local files
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+.klayout/
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier

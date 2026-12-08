@@ -1,0 +1,55 @@
+Metric,Value,Unit,Scope
+Technology,IHP SG13G2,,Process
+Technology node,130,nm,Process
+Top cell,audioguard_chip,,Design
+Target clock period,10,ns,Routed STA
+Target frequency,100,MHz,Routed STA
+Physical instances,10795,count,OpenROAD
+Database nets,1269,count,OpenROAD
+Regular routed nets,1219,count,OpenROAD
+Regular signal wires,1167,count,OpenROAD
+Regular clock wires,52,count,OpenROAD
+Guided unrouted signal nets,0,count,OpenROAD
+External ports,50,count,Full chip
+Slow setup slack,1.2371,ns,Routed STA
+Slow hold slack,0.3322,ns,Routed STA
+Fast setup slack,3.9562,ns,Routed STA
+Fast hold slack,0.0220,ns,Routed STA
+Slow setup TNS,0,ns,Routed STA
+Slow hold TNS,0,ns,Routed STA
+Fast setup TNS,0,ns,Routed STA
+Fast hold TNS,0,ns,Routed STA
+Unannotated drivers,53,count,Routed STA
+Partially annotated drivers,0,count,Routed STA
+Power networks passing connectivity,4,count,OpenROAD
+RC extracted nets,1265,count,OpenRCX
+Extracted resistor segments,7039,count,OpenRCX
+Extracted coupling capacitors,9501,count,OpenRCX
+Antenna net violations,0,count,OpenROAD
+Antenna pin violations,0,count,OpenROAD
+Baseline DRC markers,1123,count,PDK DRC
+Candidate DRC markers,1033,count,PDK DRC
+Removed DRC markers,90,count,PDK DRC regression
+New DRC markers,0,count,PDK DRC regression
+Non-pad DRC markers,0,count,PDK DRC
+Pad kR markers,576,count,PDK DRC
+Pad fR markers,453,count,PDK DRC
+Pad d1R markers,4,count,PDK DRC
+Extracted transistor-level devices,11197,count,F5 LVS
+Reference transistor-level devices,11197,count,F5 LVS
+Matched device records,11194,count,F5 LVS
+Device warnings,3,count,F5 LVS
+Matched nets,5578,count,F5 LVS
+Net mismatches,2,count,F5 LVS
+Diagnostic device terminals verified,44352,count,Topology audit
+Diagnostic terminal mismatches,0,count,Topology audit
+External port attachments verified,50,count,Port audit
+Formal full-chip LVS,FAIL,,Electrical signoff
+Formal manufacturing DRC,FAIL,,Physical signoff
+Tapeout approval,NO,,Manufacturing
+Layout width,2000,um,GDS bounding box
+Layout height,2000,um,GDS bounding box
+Layout bounding box area,4,mm2,GDS bounding box
+GDS cell definitions,115,count,GDS
+GDS database unit,0.001,um,GDS
+Final candidate GDS size,45039268,bytes,GDS
