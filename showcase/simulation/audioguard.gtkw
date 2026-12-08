@@ -1,0 +1,49 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[*] Tue Dec  8 12:20:04 2026
+[*]
+[dumpfile] "build/audioguard.vcd"
+[timestart] 0
+[size] 1920 1033
+*-21.236753 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_audioguard.
+[sst_width] 297
+[signals_width] 198
+[sst_expanded] 1
+[sst_vpaned_height] 308
+@28
+tb_audioguard.clk
+tb_audioguard.rst_n
+tb_audioguard.dut.init_done
+tb_audioguard.dut.sample_valid
+@22
+tb_audioguard.dut.audio_sample[11:0]
+tb_audioguard.dut.magnitude[11:0]
+tb_audioguard.dut.sample_level[7:0]
+tb_audioguard.dut.envelope_reg[7:0]
+tb_audioguard.dut.peak_reg[7:0]
+tb_audioguard.dut.peak_decay_count[7:0]
+@28
+tb_audioguard.dut.pga_gain[2:0]
+tb_audioguard.dut.agc_gain_reg[2:0]
+tb_audioguard.dut.analog_fault
+tb_audioguard.dut.clip_event
+@22
+tb_audioguard.dut.clip_count[15:0]
+@28
+tb_audioguard.dut.clip_latched
+tb_audioguard.dut.fault_latched
+tb_audioguard.dut.irq
+tb_audioguard.dut.cfg_we
+@22
+tb_audioguard.dut.cfg_addr[3:0]
+tb_audioguard.dut.cfg_wdata[7:0]
+tb_audioguard.dut.cfg_rdata[7:0]
+@28
+tb_audioguard.dut.mute_n
+tb_audioguard.dut.hpf_enable
+tb_audioguard.dut.lpf_enable
+@29
+tb_audioguard.dut.limiter_enable
+[pattern_trace] 1
+[pattern_trace] 0

@@ -25,3 +25,14 @@ __pycache__/
 Thumbs.db
 desktop.ini
 *:Zone.Identifier
+
+# Local generated 3D study artifacts
+*.blend
+*.blend[0-9]*
+*.npz
+*.scad
+*.stl
+*.glb
+*.obj
+*.step
+*.stp

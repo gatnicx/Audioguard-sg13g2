@@ -65,6 +65,16 @@ bash scripts/run_sim.sh
 
 Expected success message: `PASS: AudioGuard RTL tests completed successfully.` The VCD is saved in `build/audioguard.vcd` for GTKWave. This is directed core verification, not exhaustive coverage or gate-level simulation.
 
+### Simulation evidence
+
+![Complete directed RTL simulation](showcase/simulation/01_complete_simulation.png)
+
+| AGC release: quiet input | AGC attack: loud input |
+|---|---|
+| ![Gain increases from 4 to 7](showcase/simulation/02_agc_release.png) | ![Gain decreases from 7 to 0](showcase/simulation/03_agc_attack.png) |
+
+The recorded simulation ends at 17.261 µs. The gain is a digital PGA control code, not a measured analog gain. The analog fault pulse sets the fault latch while clip IRQ is already active. The configuration sequence clears sticky flags and selects manual gain 5 with active-low mute asserted. See [simulation results and GTKWave reproduction](docs/SIMULATION_RESULTS.md).
+
 ## 4. Physical design methodology
 
 The historical full-chip flow uses synthesis, floorplanning, power planning, placement, CTS, global/detailed routing, post-route hold ECO, filler restoration and subsequent GDS-level process-density fill and PolyRes marker restoration. The OpenROAD visualizations below use actual stage databases; the KLayout image above uses the later GDS candidate.
@@ -77,7 +87,21 @@ The historical full-chip flow uses synthesis, floorplanning, power planning, pla
 | **Routing** | **Post-ECO implementation** |
 | ![Routing](showcase/physical_design/05_routing.png) | ![Post-ECO](showcase/physical_design/06_final_eco.png) |
 
-The CTS-stage image is a layout view, not a clock-tree-only plot. See [ECO methodology](docs/ECO_METHODOLOGY.md).
+The CTS-stage image is a layout view, not a clock-tree-only plot. See [physical implementation details](docs/PHYSICAL_DESIGN.md) and [ECO methodology](docs/ECO_METHODOLOGY.md).
+
+### 4.1 Full-chip 3D CAD visualization
+
+![Combined full-die GDS-derived scene](showcase/3d_cad/06_fullchip_combined.png)
+
+*Combined nine-component model; the presentation render uses 10× vertical exaggeration, with unchanged lateral dimensions. Contacts and vias are omitted from this lightweight scene.*
+
+| Core-region detail | Peripheral pad-region detail |
+|---|---|
+| ![Core tile with selected interconnect stack](showcase/3d_cad/04_core_detail.png) | ![Peripheral tile with pad structures](showcase/3d_cad/05_io_pad_detail.png) |
+
+*Regional Blender renders use the nominal extrusion scale. Geometry is derived from the actual GDS, not a conceptual chip drawing.*
+
+The local 17-component tiled archive covers the full 2 × 2 mm die: 256 spatial tiles, 2,882 nonempty mesh batches, 56,257,560 vertices and 84,386,284 triangles. Its detailed arrays occupy 1.5732 GiB. The separate interactive overview uses nine components and 3,145,612 triangles. OpenSCAD models provide complementary full-die upper-metal and local core views. See [all eight CAD images, layer stack and reproduction workflow](docs/3D_VISUALIZATION.md). The local models are not manufacturing, thermal or electromagnetic simulation solids.
 
 ## 5. Routed-database timing results
 
@@ -143,8 +167,8 @@ Tools used in the historical investigation include OpenROAD (26Q4-1798-g6932b629
 - `rtl/` — digital core and SG13G2 chip wrapper.
 - `tb/` — directed self-checking core testbench.
 - `flow/` — core ORFS starting configuration and core/chip SDCs.
-- `scripts/` — core simulation helper.
-- `showcase/` — actual implementation images and [metrics CSV](showcase/metrics/implementation_metrics.csv).
-- `docs/` — architecture, ECO methodology, LVS investigation and release limitations.
+- `scripts/` — core simulation helper and GDS-to-Blender visualization utilities.
+- `showcase/` — 24 actual implementation, layout, 3D CAD and simulation images; portable GTKWave configuration; [metrics CSV](showcase/metrics/implementation_metrics.csv).
+- `docs/` — architecture, [simulation](docs/SIMULATION_RESULTS.md), [physical implementation](docs/PHYSICAL_DESIGN.md), [3D visualization](docs/3D_VISUALIZATION.md), ECO methodology, LVS investigation and release limitations.
 
 Large implementation archives, raw verification databases, third-party library collateral and workstation-specific logs are retained locally, not included here. See [release status](docs/RELEASE_STATUS.md) for remaining manufacturing requirements. The implementation is an engineering candidate, not an approved tapeout design.
